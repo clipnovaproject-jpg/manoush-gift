@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>إلى منوش 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:linear-gradient(135deg,#fff0f5,#f7eaff,#fff8f0);color:#56394d;min-height:100vh;overflow-x:hidden}
+header{text-align:center;padding:24px 15px}
+.logo{font-size:24px;font-weight:800;color:#d65b91}
+.hero,section{max-width:900px;margin:28px auto;padding:28px 18px;text-align:center}
+.hero{background:#ffffffd9;border:1px solid #fff;border-radius:30px;box-shadow:0 15px 50px #d88bad25;padding:45px 22px}
+.flower{font-size:55px;margin-bottom:12px}
+h1{font-size:clamp(32px,7vw,55px);color:#d65b91}
+h2{color:#c34f85;margin-bottom:18px}
+p{line-height:2}
+.hero p{font-size:17px;margin:15px auto;max-width:650px}
+button{border:0;border-radius:30px;padding:13px 25px;background:#d65b91;color:white;font-family:inherit;font-size:15px;cursor:pointer;margin:8px;transition:.2s}
+button:hover{transform:translateY(-2px);background:#bd477c}
+.card{background:#fff;border-radius:22px;padding:25px;margin:12px auto;max-width:700px;box-shadow:0 8px 30px #d88bad18;line-height:2;font-size:16px}
+.messages{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.message{background:white;padding:20px;border-radius:20px;line-height:2}
+.birthday{background:linear-gradient(135deg,#f9d8e8,#eee0ff);border-radius:25px;padding:30px}
+.date{font-size:24px;color:#b9437d;font-weight:800;margin:12px}
+.countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}
+.unit{background:#ffffffc9;border-radius:16px;padding:12px 16px;min-width:75px}
+.unit strong{display:block;font-size:25px;color:#bd477c}
+.unit span{font-size:12px}
+.birthday-teaser{margin-top:22px;background:#fff;border:1px dashed #d65b91;border-radius:20px;padding:20px;line-height:2;color:#a83f75}
+.birthday-letter{display:none;text-align:right;white-space:pre-line;margin-top:18px}
+.birthday-letter.show{display:block}
+footer{text-align:center;padding:35px 15px;color:#a56b88}
+.heart{position:fixed;bottom:-30px;pointer-events:none;animation:rise 6s linear forwards;z-index:-1}
+@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+@media(max-width:600px){.hero{margin:15px;padding:30px 15px}section{padding:18px 12px}.card{padding:19px;font-size:15px}.unit{min-width:68px}}
+
+/* شاشة الهدية الافتتاحية */
+.gift-intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at top,#fffafd 0%,#f8e3f0 48%,#eadcf7 100%);text-align:center;overflow:auto}
+.gift-panel{width:min(100%,650px);padding:30px 22px;border:1px solid #fff;border-radius:30px;background:#ffffffd9;box-shadow:0 20px 70px #a94c7b25}
+.gift-kicker{color:#bd477c;font-weight:800;font-size:14px;letter-spacing:.5px}
+.gift-title{font-size:clamp(28px,6vw,43px);color:#c34f85;margin:10px 0}
+.gift-box-button{display:block;margin:20px auto 12px;background:transparent;padding:0;border:0;cursor:pointer}
+.gift-box{position:relative;width:170px;height:145px;margin:35px auto 12px;filter:drop-shadow(0 12px 12px #bd477c35);animation:giftFloat 2s ease-in-out infinite}
+.gift-box .base{position:absolute;bottom:0;left:10px;width:150px;height:100px;border-radius:8px 8px 18px 18px;background:linear-gradient(135deg,#f48bb7,#d65b91)}
+.gift-box .lid{position:absolute;top:20px;left:0;width:170px;height:34px;border-radius:9px;background:linear-gradient(135deg,#ffb5d0,#d65b91);transform:rotate(-3deg)}
+.gift-box .ribbon-v{position:absolute;top:20px;left:69px;width:32px;height:125px;background:#ffe3a8;z-index:2}
+.gift-box .ribbon-h{position:absolute;top:55px;left:10px;width:150px;height:22px;background:#ffe3a8;z-index:3}
+.gift-box .bow{position:absolute;top:-8px;left:57px;width:58px;height:35px;z-index:4}
+.gift-box .bow:before,.gift-box .bow:after{content:"";position:absolute;width:31px;height:23px;border:9px solid #ffe3a8;border-radius:80% 80% 10% 80%;transform:rotate(25deg)}
+.gift-box .bow:after{left:25px;transform:scaleX(-1) rotate(25deg)}
+.gift-hint{color:#94617b;font-size:14px;margin-top:8px}
+.gift-letter{display:none;text-align:right;line-height:2.15;font-size:16px;color:#67445a;max-height:58vh;overflow:auto;padding:8px 5px}
+.gift-letter p{margin:0 0 13px}
+.gift-intro.open-letter .gift-start{display:none}
+.gift-intro.open-letter .gift-letter{display:block}
+.gift-intro.leaving{opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s}
+@keyframes giftFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+@media(max-width:480px){.gift-panel{padding:25px 17px}.gift-letter{font-size:15px;max-height:55vh}.gift-box{transform:scale(.9);margin:25px auto 8px}}
+
+</style>
+</head>
+<body>
+
+<div class="gift-intro" id="giftIntro">
+ <div class="gift-panel">
+  <div class="gift-start" id="giftStart">
+   <div class="gift-kicker">A LITTLE SURPRISE FOR YOU ♡</div>
+   <h1 class="gift-title">منوش، فيه هدية صغيرة مستنياكي 💗</h1>
+   <p>بس قبل ما تشوفي باقي الصفحة… افتحي هديتك الأول 🎀</p>
+   <button class="gift-box-button" type="button" onclick="openGiftLetter()" aria-label="افتحي الهدية">
+    <span class="gift-box" aria-hidden="true">
+     <span class="base"></span><span class="lid"></span><span class="ribbon-v"></span><span class="ribbon-h"></span><span class="bow"></span>
+    </span>
+   </button>
+   <button type="button" onclick="openGiftLetter()">افتحي الهدية يا منوش 🎁</button>
+   <div class="gift-hint">اضغطي على الهدية علشان تفتحي المفاجأة 🌷</div>
+  </div>
+  <div class="gift-letter" id="giftLetter">
+   <div class="gift-kicker" style="text-align:center">A NOTE FROM HAITHOOM ♡</div>
+   <h2 style="text-align:center;margin:8px 0 16px">من هيثوم إلى منوش 💌</h2>
+   <p>يا منوش، قبل ما تتفرجي على أي حاجة في الصفحة، حبيت أقولك إن وجودك في حياتي حاجة أنا مبسوط بيها بجد. يمكن الكلام ساعات ميعرفش يوصف كل اللي جوانا، بس حبيت أسيبلك هنا شوية كلام حلو يفكّرك إن وجودك فارق وإنك شخص غالي وليكي مكانة مميزة. 💗</p>
+   <p>أنا مبسوط إن الأيام عرّفتني عليكي، ومبسوط بكل مرة بتكوني فيها سبب في ابتسامة أو لحظة لطيفة. وجودك بيضيف للحياة تفاصيل حلوة، وحتى أبسط الكلام معاكي ممكن يخلّي اليوم ألطف. 🌸</p>
+   <p>بتمنالك من قلبي أيام شبه قلبك، فيها راحة وطمأنينة وضحك كتير، وناس تقدّرك وتفرح لفرحتك. ويارب كل حلم نفسك فيه يقرب منك خطوة بخطوة، وتشوفي نفسك في المكان اللي بتحلمي بيه وتكوني فخورة بكل اللي وصلتي له. ✨</p>
+   <p>وعايزك تعرفي إن الصفحة دي مش مجرد كلام متجمع؛ دي لفتة بسيطة مني علشان أقولك إني مقدّر وجودك، وإنّي بتمنالك الخير والنجاح والسعادة دايمًا. كل ما تفتحيها، أتمنى تلاقي فيها كلمة تفرّحك أو تفكّرك إن فيه حد بيتمنالك أحلى الأيام. 🦋</p>
+   <p style="text-align:center;font-weight:800;color:#bd477c">من هيثوم إلى منوش… إنتِ من الحاجات الحلوة اللي تستاهل تتقالها كلمة حلوة دايمًا 💗</p>
+   <div style="text-align:center"><button type="button" onclick="enterWebsite()">كمّلي وشوفي باقي هديتك 🌷</button></div>
+  </div>
+ </div>
+</div>
+
+<header><div class="logo">🌷 مساحة صغيرة لمنوش</div></header>
+<main>
+<div class="hero">
+ <div class="flower">🌸</div>
+ <h1>أهلًا يا منوش 💗</h1>
+ <p>في ناس وجودها بيضيف لليوم حاجة حلوة، وبيخلي التفاصيل البسيطة ليها معنى أجمل... والصفحة دي معمولة مخصوص علشان تفكّرك إن وجودك حاجة جميلة ومقدّرة.</p>
+ <button onclick="showSurprise()">اضغطي هنا يا منوش 🎁</button>
+ <p id="surprise"></p>
+</div>
+<section>
+ <h2>💌 رسالة ليكي</h2>
+ <div class="card">يا منوش، أتمنى أيامك تكون مليانة راحة وفرحة، وتفضلي دايمًا محاطة بناس بتقدّرك وبتتمنى ليكي الخير. وجودك له قيمة، وضحكتك تستاهل تشوفيها كل يوم. خليكي فخورة بنفسك وبكل خطوة حلوة بتعمليها. 🌷</div>
+</section>
+<section>
+ <h2>💗 حاجات حلوة عايز أفكّرك بيها</h2>
+ <div class="card">يا منوش، يمكن مش كل يوم بيكون سهل، ويمكن ساعات الدنيا بتبقى زحمة ومليانة تفاصيل، بس أتمنى دايمًا تفتكري إنك تستاهلي أيام هادية وقلب مرتاح، وإن مفيش حاجة حلوة بتتمنيها بعيدة عن ربنا. خدي وقتك، وامشي في طريقك براحتك، ومتقارنيش رحلتك برحلة حد تاني. 🌷</div>
+ <div class="card">عايزك تفضلي شايفة الحلو اللي في نفسك، وتفتكري إن قيمتك مش مرتبطة برأي أي حد ولا بيوم حلو أو وحش. إنتِ ليكي قيمة، وأحلامك تستاهل إنك تحاولي علشانها، وكل خطوة صغيرة بتعمليها تستحق إنك تفرحي بيها. ✨</div>
+ <div class="card">أتمنى كل صباح يبدأ عليكي بخبر حلو، وكل ليلة تنامي وإنتِ مطمنة، وكل مرة تتعبي تلاقي القوة إنك تكملي. وربنا يفتحلك أبواب الخير من حيث لا تحتسبي، ويكتبلك ناس صافية تفرح لفرحتك وتساندك في طريقك. 🦋</div>
+ <div class="card">ولو في يوم نسيتي قد إيه إنتِ مميزة، افتحي الصفحة دي وافتكري إن فيه حد بيتمنالك الخير والنجاح، وبيحب يشوفك مبسوطة وبتحققي الحاجات اللي بتحلمي بيها. 💕</div>
+</section>
+<section>
+ <h2>🌸 كلام صغير من هيثوم</h2>
+ <div class="messages">
+  <div class="message">يا رب تفضلي دايمًا بخير، وضحكتك متغيبش عن أيامك. 💗</div>
+  <div class="message">متستعجليش على أحلامك، كل حاجة حلوة بتيجي في وقتها. 🌷</div>
+  <div class="message">خلي عندك ثقة في نفسك، إنتِ قد حاجات كتير حلوة. ✨</div>
+  <div class="message">أتمنى كل تعب يتحول لنجاح تفتخري بيه. 🦋</div>
+  <div class="message">ربنا يبعد عنك الزعل والحيرة، ويرزقك راحة البال. 🤍</div>
+  <div class="message">وجودك في الدنيا لوحده حكاية لطيفة، فخليكي دايمًا بخير. 🌸</div>
+  <div class="message">كل يوم فرصة جديدة تقربي فيها من النسخة اللي بتحلمي تكونيها. 💫</div>
+  <div class="message">أتمنى تلاقي السعادة في أبسط التفاصيل قبل أكبر المناسبات. 🎀</div>
+ </div>
+</section>
+<section>
+ <h2>☀️ رسالة اليوم</h2>
+ <div class="card" id="daily">رسالة صغيرة مخصوص ليكي...</div>
+ <button onclick="newMessage()">رسالة تانية 💗</button>
+</section>
+<section>
+ <h2>✨ شوية كلام حلو</h2>
+ <div class="messages">
+  <div class="message">وجودك بيضيف بهجة للتفاصيل الصغيرة. 🌸</div>
+  <div class="message">أتمنى تلاقي في كل يوم سبب جديد للابتسامة. 💗</div>
+  <div class="message">إنتِ تستاهلي كل خير وكل حاجة جميلة. 🌷</div>
+  <div class="message">خلي أحلامك كبيرة وثقتك في نفسك أكبر. ✨</div>
+  <div class="message">ربنا يجعل أيامك مليانة توفيق وراحة بال. 🦋</div>
+  <div class="message">ما تنسيش إنك شخص مميز وليكي قيمة كبيرة. 💕</div>
+ </div>
+</section>
+<section>
+ <div class="birthday">
+  <h2>🎂 يوم مميز جدًا</h2>
+  <p>عيد ميلاد منوش</p>
+  <div class="date">3 أبريل 🎀</div>
+  <p id="countdownIntro">العد التنازلي لليوم الجميل:</p>
+  <div class="countdown" id="countdown">
+   <div class="unit"><strong id="days">--</strong><span>يوم</span></div>
+   <div class="unit"><strong id="hours">--</strong><span>ساعة</span></div>
+   <div class="unit"><strong id="minutes">--</strong><span>دقيقة</span></div>
+   <div class="unit"><strong id="seconds">--</strong><span>ثانية</span></div>
+  </div>
+  <p id="birthdayWish">ربنا يجعل أيامك كلها فرحة ونجاح وتحقيق أحلام. 💗</p>
+  <div class="birthday-teaser" id="birthdayTeaser">💌 رسالة عيد الميلاد<br>بس مش دلوقتي... وقت عيد ميلادك يا منووووش 🎀</div>
+  <div class="card birthday-letter" id="birthdayLetter">
+🎂💗 كل سنة وإنتِ طيبة يا منوش، يا أجمل من كبر سنة!
+
+النهارده مش يوم عادي، النهارده يوم مميز جدًا، لأنه اليوم اللي اتولدت فيه واحدة تستاهل كل حاجة حلوة في الدنيا. 🌷
+
+كل سنة وإنتِ بخير، وكل سنة وضحكتك منورة أيامك، وقلبك مليان راحة وطمأنينة، وربنا يكتبلك في سنتك الجديدة فرحة أكبر من كل اللي فات، ويعوضك عن أي يوم كان صعب عليكي، ويجعل اللي جاي كله خير وسعادة ونجاح.
+
+من قلبي بتمنالك تحققي كل أحلامك، وتوصلي لكل حاجة نفسك فيها، وتشوفي تعبك ومجهودك بيتحولوا لنجاحات تفرح قلبك. أتمنى أشوفك دايمًا فخورة بنفسك وبكل خطوة بتاخديها، وتفضلي مؤمنة إنك تقدري تعملي حاجات عظيمة مهما الطريق كان طويل.
+
+وعايز أشوفك أحسن ظابطة في الدنيا كلها، وتحققي حلمك وتبقي ناجحة ومميزة في شغلك، والكل يشهدلك بأخلاقك وشطارتك وجدعنتك. ⭐
+
+بس عندي طلب صغير بقى 😂❤️
+لما تبقي أحسن ظابطة في الدنيا، افتكري إن هيثوم شخص مسالم جدًا، ومش مستحمل أي مخالفات، وبلاش تاخدي رخصتي أو تعمليلي محضر من غير سبب، أنا لسه عايز أعيش حياتي 😂😂
+
+يا منوش، أتمنى السنة الجديدة من عمرك تكون بداية لحاجات كتير حلوة، وأيام مليانة ضحك ونجاح ومفاجآت جميلة، وربنا يحفظك من كل شر، ويبعد عنك أي حاجة تضايقك، ويرزقك راحة البال ورضا القلب.
+
+مهما كتبت مش هقدر أوصف كل التمنيات الحلوة اللي أتمنّاهالك، بس أهم حاجة عندي إنك تكوني بخير، وتفضلي ماشية ورا أحلامك لحد ما تشوفيها حقيقة قدام عينيكي.
+
+كل سنة وإنتِ منوش، وكل سنة وإنتِ ناجحة ومبسوطة ومحققة اللي نفسك فيه. 🎀
+
+وبالمناسبة، استعدي من دلوقتي... أنا أول واحد هيطلب منك صورة باليونيفورم لما تبقي ظابطة، بس من غير مخالفات لهيثوم أرجوكي 😂❤️
+
+من هيثوم إلى منوش، بكل الود والمحبة. 🌷
+  </div>
+ </div>
+</section>
+</main>
+<footer>معمول بكل تقدير ومحبة 🌷<br>من هيثوم إلى منوش 💗</footer>
+<script>
+
+function openGiftLetter(){
+ const intro=document.getElementById('giftIntro');
+ intro.classList.add('open-letter');
+}
+function enterWebsite(){
+ const intro=document.getElementById('giftIntro');
+ intro.classList.add('leaving');
+ setTimeout(()=>intro.remove(),600);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+const messages=[
+"يا منوش، أتمنى النهارده يكون خفيف ولطيف عليكي. 🌸",
+"افتكري دايمًا إن كل خطوة صغيرة بتقربك من أحلامك. ✨",
+"ربنا يرزقك راحة البال والفرحة اللي تستاهليها. 💗",
+"ابتسمي، يمكن النهارده يحمل ليكي حاجة جميلة. 🦋",
+"إنتِ تستاهلي تسمعي كلام حلو وتشوفي أيام أحلى. 🌷",
+"خليكي دايمًا مؤمنة بنفسك وبقدرتك على النجاح."
+];
+function newMessage(){
+ const day=Math.floor(Date.now()/86400000);
+ document.getElementById('daily').textContent=messages[(day+Math.floor(Math.random()*messages.length))%messages.length];
+}
+function showSurprise(){
+ document.getElementById('surprise').textContent="مفاجأة صغيرة: أتمنى تفضلي دايمًا بخير، وكل أيامك تكون أجمل من اللي قبلها! 💗🌸";
+}
+function updateBirthday(){
+ const now=new Date();
+ const isBirthday=now.getMonth()===3 && now.getDate()===3;
+ const teaser=document.getElementById('birthdayTeaser');
+ const letter=document.getElementById('birthdayLetter');
+ if(isBirthday){
+  document.getElementById('countdownIntro').textContent="النهارده يومك يا منوش! 🎉";
+  document.getElementById('countdown').style.display='none';
+  document.getElementById('birthdayWish').textContent="كل سنة وإنتِ طيبة يا منوش! 💗🎂";
+  teaser.style.display='none';
+  letter.classList.add('show');
+  return;
+ }
+ let next=new Date(now.getFullYear(),3,3,0,0,0);
+ if(now>next) next=new Date(now.getFullYear()+1,3,3,0,0,0);
+ const diff=next-now;
+ document.getElementById('days').textContent=Math.floor(diff/86400000);
+ document.getElementById('hours').textContent=Math.floor(diff%86400000/3600000);
+ document.getElementById('minutes').textContent=Math.floor(diff%3600000/60000);
+ document.getElementById('seconds').textContent=Math.floor(diff%60000/1000);
+}
+updateBirthday();
+newMessage();
+setInterval(updateBirthday,1000);
+setInterval(()=>{
+ const heart=document.createElement('span');
+ heart.className='heart';
+ heart.textContent=['💗','🌸','💕','✨'][Math.floor(Math.random()*4)];
+ heart.style.left=Math.random()*100+'vw';
+ heart.style.fontSize=(15+Math.random()*15)+'px';
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),6000);
+},1200);
+</script>
+</body>
+</html>
